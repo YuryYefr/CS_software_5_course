@@ -2,6 +2,7 @@
 
 import re
 import sys
+from pathlib import Path
 
 # Для кожної лексеми вказано допустимі початкові стани й стан переходу
 OPERAND_STATES = {"begin", "after_open", "after_operator"}
@@ -105,6 +106,10 @@ def analyze(expression: str) -> list:
 
 
 if __name__ == "__main__":
+    if not __package__:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from helpers import print_errors
+
     math_expression = " ".join(sys.argv[1:])
     print(math_expression)
     if len(sys.argv) == 1:
@@ -116,6 +121,5 @@ if __name__ == "__main__":
 
     errors = analyze(math_expression)
     err_count = len(errors)
-    for idx, (position, message) in enumerate(errors, start=1):
-        print(f"Помилка №{idx}. Позиція {position} — {message}")
+    print_errors(errors)
     print(f"Помилок - {err_count}" if err_count else "Помилок не виявлено.")

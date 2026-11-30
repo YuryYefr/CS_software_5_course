@@ -2,6 +2,7 @@
 
 import sys
 
+from helpers import print_errors
 from lab_1 import ArithmeticAnalyzer
 from .tree import TreeNode
 
@@ -17,8 +18,7 @@ if __name__ == "__main__":
     analyzer = ArithmeticAnalyzer(math_expression)
     errors = analyzer.analyze()
     if errors:
-        for idx, (position, txt) in enumerate(errors, start=1):
-            print(f"Помилка №{idx}. Позиція {position} — {txt}")
+        print_errors(errors)
     else:
         tree = TreeNode.from_tokens(analyzer.tokens).parallel_tree()
         levels = tree.build_levels()
