@@ -53,6 +53,38 @@ class TreeNode:
         else:
             nodes.append(cls(operator, nodes.pop(), right))
 
+    def to_expression(self, preserve_grouping: bool = True) -> str:
+        parts = []
+        pending = [(self, 0, True)]
+        while pending:
+            item = pending.pop()
+            if isinstance(item, str):
+                parts.append(item)
+                continue
+
+            node, min_priority, allow_sign = item
+            if not node.children:
+                parts.append(node.txt)
+                continue
+
+            unary = len(node.children) == 1
+            priority = PRIORITY["u-" if unary else node.txt]
+            if priority < min_priority or (unary and not allow_sign):
+                parts.append("(")
+                pending.append(")")
+                allow_sign = True
+
+            if unary:
+                parts.append("-")
+                pending.append((node.children[0], priority + 1, False))
+            else:
+                left, right = node.children
+                right_priority = priority + (preserve_grouping or node.txt in "-/")
+                pending.append((right, right_priority, False))
+                pending.append(f" {node.txt} ")
+                pending.append((left, priority, allow_sign))
+        return "".join(parts)
+
     def _collect_terms(self, positive_operator: str, negative_operator: str) -> list:
         # Збираємо доданки зі знаками або множники чисельника й знаменника
         terms = []

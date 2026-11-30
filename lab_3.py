@@ -4,7 +4,6 @@ import sys
 
 from lab_1 import ArithmeticAnalyzer
 from lab_2 import TreeNode
-from lab_2.tree import PRIORITY
 
 
 class ExpressionExpander:
@@ -16,7 +15,7 @@ class ExpressionExpander:
         forms = []
         seen = set()
         while True:
-            math_expression = self._format(tree)
+            math_expression = tree.to_expression(preserve_grouping=False)
             if math_expression not in seen:
                 forms.append(math_expression)
                 seen.add(math_expression)
@@ -86,39 +85,6 @@ class ExpressionExpander:
             first, second = right.children
             return TreeNode(right.txt, TreeNode("*", left, first), TreeNode("*", left, second))
         return node
-
-    @staticmethod
-    def _format(tree: TreeNode) -> str:
-        parts = []
-        pending = [(tree, 0, True)]
-        while pending:
-            item = pending.pop()
-            if isinstance(item, str):
-                parts.append(item)
-                continue
-
-            node, min_priority, allow_sign = item
-            if not node.children:
-                parts.append(node.txt)
-                continue
-
-            unary = len(node.children) == 1
-            priority = PRIORITY["u-" if unary else node.txt]
-            if priority < min_priority or (unary and not allow_sign):
-                parts.append("(")
-                pending.append(")")
-                allow_sign = True
-
-            if unary:
-                parts.append("-")
-                pending.append((node.children[0], priority + 1, False))
-            else:
-                left, right = node.children
-                right_priority = priority + (node.txt in "-/")
-                pending.append((right, right_priority, False))
-                pending.append(f" {node.txt} ")
-                pending.append((left, priority, allow_sign))
-        return "".join(parts)
 
 
 if __name__ == "__main__":
