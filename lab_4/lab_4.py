@@ -36,7 +36,7 @@ class ExpressionReorderer:
         return list(variants[self.tree])
 
 
-if __name__ == "__main__":
+def main() -> None:
     math_expression = " ".join(sys.argv[1:])
     if len(sys.argv) == 1:
         try:
@@ -53,3 +53,7 @@ if __name__ == "__main__":
         forms = ExpressionReorderer(tree).forms()
         for idx, expr in enumerate(forms, start=1):
             print(f"{idx}. {expr}")
+
+
+if __name__ == "__main__":
+    main()

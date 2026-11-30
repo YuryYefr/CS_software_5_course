@@ -105,7 +105,7 @@ def analyze(expression: str) -> list:
     return ArithmeticAnalyzer(expression).analyze()
 
 
-if __name__ == "__main__":
+def main() -> None:
     if not __package__:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from helpers import print_errors
@@ -123,3 +123,7 @@ if __name__ == "__main__":
     err_count = len(errors)
     print_errors(errors)
     print(f"Помилок - {err_count}" if err_count else "Помилок не виявлено.")
+
+
+if __name__ == "__main__":
+    main()

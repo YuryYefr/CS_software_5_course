@@ -71,7 +71,7 @@ class Dataflow:
         return schedule
 
 
-if __name__ == "__main__":
+def main() -> None:
     parser = ArgumentParser(description="Модель ПКС Dataflow")
     parser.add_argument("-p", "--processors", type=int, default=2, help="кількість процесорів")
     parser.add_argument(
@@ -127,3 +127,7 @@ if __name__ == "__main__":
             print(f"Ефективність — {efficiency:.2%}")
         else:
             print("Коефіцієнт прискорення та ефективність — не визначені")
+
+
+if __name__ == "__main__":
+    main()

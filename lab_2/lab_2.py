@@ -7,7 +7,7 @@ from lab_1 import ArithmeticAnalyzer
 from .tree import TreeNode
 
 
-if __name__ == "__main__":
+def main() -> None:
     math_expression = " ".join(sys.argv[1:])
     if len(sys.argv) == 1:
         try:
@@ -28,3 +28,7 @@ if __name__ == "__main__":
             print(f"Ярус {number} ({len(level)}) — {operators}")
         print(f"Ширина — {max(map(len, levels), default=0)}")
         print(f"Кількість ярусів — {len(levels)}")
+
+
+if __name__ == "__main__":
+    main()

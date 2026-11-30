@@ -88,7 +88,7 @@ class ExpressionExpander:
         return node
 
 
-if __name__ == "__main__":
+def main() -> None:
     math_expression = " ".join(sys.argv[1:])
     if len(sys.argv) == 1:
         try:
@@ -107,3 +107,7 @@ if __name__ == "__main__":
             forms.insert(0, math_expression.strip())
         for idx, expr in enumerate(forms, start=1):
             print(f"{idx}. {expr}")
+
+
+if __name__ == "__main__":
+    main()
